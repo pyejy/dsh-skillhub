@@ -1,4 +1,4 @@
-import type { Gate, SkillId, VisibilityLayer } from './catalog.ts';
+import type { Gate, GroupGate, SkillId, VisibilityLayer } from './catalog.ts';
 import type { McpGate, McpServerView } from './mcp.ts';
 /** One skill inside a group, with the gate the runtime would enforce. */
 export interface GroupSkillView {
@@ -26,7 +26,8 @@ export interface GroupServerView {
 export interface GroupView {
     readonly name: string;
     readonly kind: 'capability' | 'family';
-    readonly gate: Gate;
+    /** Off when the group is closed; otherwise on only when every member is on. */
+    readonly gate: GroupGate;
     readonly source: VisibilityLayer;
     readonly skills: readonly GroupSkillView[];
     readonly servers: readonly GroupServerView[];

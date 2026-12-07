@@ -52,8 +52,6 @@
 }
 
 .trigger {
-  /* Anchor name for the portaled panel; each chip instance sets its own. */
-  anchor-name: var(--dsh-skillhub-anchor);
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -115,12 +113,10 @@
 
 .menu {
   position: fixed;
-  /* The body portal escapes overflow ancestors; CSS anchors keep the panel
-     beside the chip and flip it above when the space below runs out. */
-  position-anchor: var(--dsh-skillhub-anchor);
-  top: calc(anchor(bottom) + 8px);
-  left: anchor(left);
-  position-try-fallbacks: flip-block;
+  /* The body portal escapes overflow ancestors. Left, top and max-height are
+     measured against the chip every frame (client/index.tsx), which flips the
+     box above the composer and clamps it into the window when the list is
+     taller than the space left below. */
   z-index: 900;
   box-sizing: border-box;
   display: flex;
