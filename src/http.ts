@@ -145,14 +145,14 @@ export function handleSkillHubHttp(
       const host = req.headers.host ?? '127.0.0.1'
       const url = new URL(req.url ?? '/', `http://${host}`)
       const path = url.pathname.slice(PREFIX.length) || '/'
-      if (requestRejection === undefined) {
-        send(res, 503, { error: 'Host authentication unavailable' })
-        return
-      }
-      const rejection = requestRejection(req)
-      if (rejection !== undefined) {
-        send(res, rejection, { error: rejection === 401 ? 'unauthorized' : 'forbidden' })
-        return
+      // DSH 0.3's WebServer enforces the route's `required` auth policy before
+      // this handler runs. The callback remains for direct callers/tests.
+      if (requestRejection !== undefined) {
+        const rejection = requestRejection(req)
+        if (rejection !== undefined) {
+          send(res, rejection, { error: rejection === 401 ? 'unauthorized' : 'forbidden' })
+          return
+        }
       }
       if (req.method === 'GET' && path === '/mcp/catalog') {
         if (!mcp) { send(res, 503, { error: 'MCP visibility unavailable' }); return }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.2
+
+### 适配 DeepSeek Harness 0.3.0-rc.2
+
+- 修复升级到 DSH 0.3.0-rc.2 后整个插件被 `incompatible-version` 拒绝、设置页入口与对话输入框「技能」按钮同时消失：`engines.dsh` 与相关 peer/dev 依赖改为 `^0.3.0-rc.2`，`@deepseek-ai/cordis` 更新到 4.2、`@deepseek-ai/schemastery` 更新到 3.20。
+- 客户端按 DSH 0.3 的 React 19 类型编译；`usePanelPlacement` 的 ref 参数接受 React 19 的 `RefObject<T | null>`。
+- 修复插件已通过版本检查后仍加载失败：DSH 0.3 的 ToolRegistry 不再有 `schemas()`，MCP 可见性同步改用 `getAll()`（`tools.schemas is not a function`）。
+- 修复插件能加载但「技能」弹层显示「加载失败：connection.requestRejection is not a function」：0.3 的 WebServer 路由已内置 `required` 鉴权并在进入 handler 前验证，`/skillhub` 直接使用该鉴权，不再调用已删除的 `connection.requestRejection`。
+- `1.1.1` 及更早版本仍是 DSH 0.2.x 的适配版本。
+
 ## 1.1.1
 
 ### 修复

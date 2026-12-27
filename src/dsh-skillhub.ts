@@ -75,19 +75,17 @@ export function apply(ctx: Context, config: Config) {
   }).catch((error: unknown) => { console.error('[dsh-skillhub] bundle discovery failed', error) })
   const mcp = installMcpVisibility(ctx, new McpHub({ storeDir: defaultStoreDir() }))
   const invalidate = () => { control?.invalidate() }
-  const connection = ctx.get('connection') as {
-    requestRejection: (request: Parameters<ReturnType<typeof handleSkillHubHttp>>[0]) => 401 | 403 | undefined
-  } | undefined
   const handler = handleSkillHubHttp(
     hub,
     invalidate,
-    request => connection === undefined ? 401 : connection.requestRejection(request),
+    undefined,
     mcp,
     readPlugins,
   )
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',
     path: '/skillhub',
+    auth: 'required',
     handler: (req, res) => { void handler(req, res) },
   }), 'dsh-skillhub http')
   const attached = new WeakSet<object>()

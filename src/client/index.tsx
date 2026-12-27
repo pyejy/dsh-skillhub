@@ -38,8 +38,8 @@ const UNPLACED: CSSProperties = { visibility: 'hidden', left: 0, top: 0 }
  */
 function usePanelPlacement(
   open: boolean,
-  triggerRef: RefObject<HTMLButtonElement>,
-  panelRef: RefObject<HTMLDivElement>,
+  triggerRef: RefObject<HTMLButtonElement | null>,
+  panelRef: RefObject<HTMLDivElement | null>,
 ): CSSProperties {
   const [placement, setPlacement] = useState<CSSProperties>(UNPLACED)
   useLayoutEffect(() => {

@@ -90,6 +90,23 @@ test('the SkillHub catalog requires existing Host authentication', async () => {
   assert.equal(JSON.parse(allowedRes.result.body).offered.length, 1)
 })
 
+test('DSH 0.3 WebServer auth is sufficient without the retired rejection callback', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'skillhub-http-'))
+  const agent = join(root, 'agent')
+  const dsh = join(root, 'dsh')
+  await mkdir(join(agent, 'keep-me'), { recursive: true })
+  await mkdir(dsh, { recursive: true })
+  await writeFile(join(agent, 'keep-me', 'SKILL.md'), '---\nname: keep-me\ndescription: keep me\n---\n')
+  const hub = new SkillHub({ agentHome: agent, dshHome: dsh, storeDir: join(root, 'store') })
+  const handle = handleSkillHubHttp(hub, () => {})
+  const res = response()
+
+  await handle(request('/skillhub/catalog', undefined, 'GET'), res)
+
+  assert.equal(res.result.status, 200)
+  assert.equal(JSON.parse(res.result.body).offered.length, 1)
+})
+
 test('MCP routes enforce authentication and validate writes before dispatch', async () => {
   const root = await mkdtemp(join(tmpdir(), 'skillhub-mcp-http-'))
   const hub = new SkillHub({agentHome:join(root,'agent'),dshHome:join(root,'dsh'),storeDir:join(root,'store')})
